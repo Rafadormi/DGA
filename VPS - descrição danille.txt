@@ -1,0 +1,30 @@
+Central de Atendimento Unificada (Omnichannel) conectada ao seu CRM.
+
+
+PLANO VPS ICP CORE - que ira rodar a solucaçãio 
+Recursos:
+* CPU: 4 vCore @ AMD EPYC 2.6Ghz
+* Espaço Disco: 100 GB de SSD
+* Espaço Disco Adicional: 0 GB de SSD
+* Memória: 6 GB de RAM
+* Tráfego Entrada: Ilimitado
+* Tráfego Saída: 30 TB
+* Link: 1 Gbits
+* IP Dedicado: 1
+* Sistema Operacional
+* Linux
+* Distribuição: Ubuntu
+* Painel de Controle:
+* ICP
+* Tecnologia
+* EVOAPI, N8N, OPENCLAW, Java, Spring Boot, Node, Redis, PHP, Python, Go, MySQL, PostgreSQL, Mongo, Tomcat, Wildfly, Quarkus, Ruby, .Net, Docker e muito mais!
+* Banco de Dados
+* MySQL, PostgreSQL, Redis, MongoBD, MSSQL
+* Domínios
+* Domínios: Ilimitados
+* Subdomínios: Ilimitados
+* SSL Incluso em todos
+* Outros
+* Anti-DDoS Incluso
+* Antivirus
+* Acesso Root

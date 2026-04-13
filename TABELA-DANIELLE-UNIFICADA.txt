@@ -1,0 +1,61 @@
+Aqui está a tabela organizada por categorias com códigos e itens duplicados para cheio/vazio:
+
+TABELA DE PRODUTOS COMPLETA
+
+CATEGORIA 1: GÁS LIQUIGÁS (GLP)
+
+| Código | Produto | Modelo/Peso | Tipo | Aplicação | Comercialização | Preço (R$) |
+|--------|---------|-------------|------|-----------|-----------------|------------|
+| GLP001-CH | Botijão P13 | 13 kg | CASCO CHEIO | Cozinhas residenciais, comércio pequeno | Recarga | R$ 110,00-130,00 |
+| GLP001-CV | Botijão P13 | 13 kg | CASCO VAZIO | Cozinhas residenciais, comércio pequeno | Venda casco | R$ 50,00-105,00 |
+| GLP002-CH | Botijão P5 | 5 kg | CASCO CHEIO | Baixo consumo, fogareiros, trailers | Recarga | R$ 60,00-80,00 |
+| GLP002-CV | Botijão P5 | 5 kg | CASCO VAZIO | Baixo consumo, fogareiros, trailers | Venda casco | R$ 40,00-60,00 |
+| GLP003-CH | Botijão P45 | 45 kg | CASCO CHEIO | Restaurantes, indústrias, condomínios | Recarga | R$ 460,00-480,00 |
+| GLP003-CV | Botijão P45 | 45 kg | CASCO VAZIO | Restaurantes, indústrias, condomínios | Venda casco | R$ 200,00-230,00 |
+| GLP004 | Kit instalação gás | Conforme NBR 8613 | COMPLETO | Segurança na conexão botijão–fogão | Venda | Sob consulta |
+
+---
+
+CATEGORIA 2: ÁGUAS MINERAIS E BEBIDAS
+
+| Código | Produto | Volume | Tipo | Marcas | Comercialização | Preço (R$) |
+|--------|---------|--------|------|--------|-----------------|------------|
+| AGU001-CH | Galão retornável | 20 L | GALÃO CHEIO - Sem gás | Safira, Cristal, Fontana Oro | Troca | R$ 15,00-25,00 |
+| AGU001-GV | Galão retornável | 20 L | GALÃO VAZIO - Sem gás | Safira, Cristal, Fontana Oro | Venda casco | R$ 20,00-30,00 |
+| AGU002 | Garrafão | 5 L | Sem gás | Safira, Cristal | Venda avulsa | R$ 8,00-12,00 |
+| AGU003-2L | Garrafa PET | 2 L | Com e sem gás | Safira, Cristal | Venda avulsa | R$ 4,00-7,00 |
+| AGU003-1L | Garrafa PET | 1 L | Com e sem gás | Safira, Cristal | Venda avulsa | R$ 3,00-5,00 |
+| AGU003-500 | Garrafa PET | 500 ml | Com e sem gás | Safira, Cristal | Venda avulsa | R$ 2,00-3,50 |
+| AGU004-200 | Copo selado | 200 ml | Sem gás | Safira | Caixa fechada | R$ 8,00-12,00 |
+| AGU004-300 | Copo selado | 300 ml | Sem gás | Safira | Caixa fechada | R$ 10,00-15,00 |
+| AGU005-500 | Água de coco | 500 ml | Natural | Diversas | Venda avulsa | R$ 5,00-8,00 |
+| AGU005-1L | Água de coco | 1 L | Natural | Diversas | Venda avulsa/caixa | R$ 8,00-12,00 |
+
+---
+
+CATEGORIA 3: ACESSÓRIOS E EQUIPAMENTOS
+
+| Código | Item | Especificação/Modelo | Marca Recomendada | Aplicação | Preço (R$) |
+|--------|------|---------------------|-------------------|-----------|------------|
+| ACE001 | Regulador de pressão (registro) | Baixa pressão (2,8 kPa) – padrão NBR | Aliança, Alado, Blukit, Lorenzetti | Controle de saída do gás | R$ 15,00-35,00 |
+| ACE002 | Mangueira para gás | PVC c/tarja amarela ou malha metálica – Inmetro | Plastubos, Ibirá, Blukit | Conexão regulador-fogão | R$ 20,00-45,00 |
+| ACE003 | Abraçadeiras metálicas | Aço inox ou galvanizada c/parafuso | Vonder, Tramontina | Fixação mangueira | R$ 5,00-15,00 |
+| ACE004 | Agulhinha de limpeza | Aço inox | Genérica (profissional) | Limpeza bicos injetores | R$ 3,00-8,00 |
+| ACE005 | Bebedouro elétrico | Para galão 20 L – c/válvula | Diversas | Venda/aluguel/comodato | R$ 150,00-350,00 |
+| ACE006-P | Suporte para galão | Universal – plástico | Diversas | Elevação/estabilidade | R$ 15,00-30,00 |
+| ACE006-M | Suporte para galão | Universal – madeira | Diversas | Elevação/estabilidade | R$ 25,00-50,00 |
+
+---
+
+LEGENDA DOS CÓDIGOS:
+- CH = Cheio (gás/água)
+- CV = Casco Vazio (gás)
+- GV = Galão Vazio (água)
+- GLP = Gás Liquefeito de Petróleo
+- AGU = Águas e Bebidas
+- ACE = Acessórios e Equipamentos
+
+Observações: 
+- Preços baseados na média de mercado 2026 [[1]][[2]][[3]][[4]]
+- Valores podem variar por região
+- NCM GLP: 2711.19.10 | NCM Água: 2201.10.00 [[24]][[28]]

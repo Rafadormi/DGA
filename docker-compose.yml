@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: danielle_postgres
+    environment:
+      POSTGRES_DB: danielle_crm
+      POSTGRES_USER: danielle
+      POSTGRES_PASSWORD: danielle123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - danielle-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: danielle_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - danielle-network
+
+  backend:
+    build: ./backend
+    container_name: danielle_backend
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DB_USER=danielle
+      - DB_PASSWORD=danielle123
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=danielle_crm
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - JWT_SECRET=sua_chave_secreta_aqui
+      - JWT_REFRESH_SECRET=sua_chave_refresh_aqui
+      - ALLOWED_ORIGINS=http://localhost:5173
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - danielle-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: danielle_frontend
+    ports:
+      - "5173:3000"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - backend
+    networks:
+      - danielle-network
+    restart: unless-stopped
+
+networks:
+  danielle-network:
+    driver: bridge
+
+volumes:
+  pgdata:
