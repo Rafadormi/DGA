@@ -1,0 +1,30 @@
+
+
+
+Logo Danielle Gás e Agua Ligações diretas, iamgem sem fundo;
+
+Ligação da imagem; https://ibb.co/Mx02PScy
+
+URL da imagem; https://i.ibb.co/7dmYrCnx/logodanielle-sf-Modus.png
+
+Imagem completa
+HTML;    <img src="https://i.ibb.co/7dmYrCnx/logodanielle-sf-Modus.png" alt="logodanielle-sf-Modus" border="0" />
+
+BBCode;   [img]https://i.ibb.co/7dmYrCnx/logodanielle-sf-Modus.png[/img]
+
+Imagem completa (com link);
+
+HTML; <a href="https://ibb.co/Mx02PScy"><img src="https://i.ibb.co/JwJBrtvW/logodanielle-sf-Modus.png" alt="logodanielle-sf-Modus" border="0" /></a>
+
+BBCode; [url=https://ibb.co/Mx02PScy][img]https://i.ibb.co/JwJBrtvW/logodanielle-sf-Modus.png[/img][/url]
+
+Miniatura (com link) HTML; <a href="https://ibb.co/Mx02PScy"><img src="https://i.ibb.co/Mx02PScy/logodanielle-sf-Modus.png" alt="logodanielle-sf-Modus" border="0" /></a>
+
+
+
+
+logo-com-fundo
+
+https://scontent.fumu3-1.fna.fbcdn.net/v/t39.30808-6/301152993_736446827435140_8614112286305882373_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=aOfNvHX3vdoQ7kNvwEt9sfq&_nc_oc=Adonc04ySa5CxSzSVQn5BTEMZFNZlmBLs0KW3lz-9S7P_lzkcs8symTnR4easPwc-Vw&_nc_zt=23&_nc_ht=scontent.fumu3-1.fna&_nc_gid=iVHVfIk11Jx6qjAaEasFYQ&_nc_ss=7a3a8&oh=00_Af0k4vskh3LTgcHamOcK41fiIFh9ZUwiqofb_zxzlZVEyg&oe=69DF19BD
+
+

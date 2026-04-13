@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Projeto — Danielle Gás e Água</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-light: #f8fafc;
+            --border: #e2e8f0;
+            --line-spacing: 1.5em;
+        }
+        
+        @page { size: A4; margin: 20mm; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e5e7eb;
+            margin: 0;
+            padding: 20px;
+            color: #1f2937;
+            line-height: var(--line-spacing);
+        }
+
+        .container {
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+
+        .page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 20px;
+            padding: 20mm;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            position: relative;
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 26pt;
+            color: var(--primary);
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 13pt;
+            color: var(--secondary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+            padding: 18px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 5px solid var(--accent);
+            border-radius: 6px;
+        }
+
+        .meta-item {
+            font-size: 10pt;
+        }
+
+        .meta-item strong {
+            display: block;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        /* Seções */
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 18pt;
+            color: var(--primary);
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 6px;
+            margin-top: 35px;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 14pt;
+            color: var(--secondary);
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 12pt;
+            color: var(--secondary);
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+
+        /* Tabelas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            font-size: 9.5pt;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 11px 10px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) {
+            background: var(--bg-light);
+        }
+
+        tr:hover {
+            background: #dbeafe;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px;
+            margin: 18px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card.warning {
+            border-left: 5px solid var(--warning);
+            background: #fffbeb;
+        }
+
+        .card.danger {
+            border-left: 5px solid var(--danger);
+            background: #fef2f2;
+        }
+
+        .card.success {
+            border-left: 5px solid var(--success);
+            background: #f0fdf4;
+        }
+
+        .card.info {
+            border-left: 5px solid var(--accent);
+            background: #eff6ff;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 12pt;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Código e blocos técnicos */
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9pt;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.5em;
+        }
+
+        .tree {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9.5pt;
+            background: var(--bg-light);
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin: 15px 0;
+            white-space: pre;
+            line-height: 1.7em;
+        }
+
+        /* Destaques inline */
+        code {
+            background: #f1f5f9;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 9.5pt;
+            color: var(--danger);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 14px;
+            font-size: 8.5pt;
+            font-weight: 700;
+            margin: 3px;
+        }
+
+        .badge.blue { background: #dbeafe; color: #1e40af; }
+        .badge.green { background: #dcfce7; color: #166534; }
+        .badge.orange { background: #fed7aa; color: #c2410c; }
+        .badge.red { background: #fecaca; color: #991b1b; }
+        .badge.purple { background: #f3e8ff; color: #6b21a8; }
+
+        /* Métricas */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .metric-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .metric-card .number {
+            font-size: 32pt;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .metric-card .label {
+            font-size: 9.5pt;
+            color: var(--secondary);
+            margin: 8px 0 0 0;
+            font-weight: 600;
+        }
+
+        /* Rodapé de página */
+        .page-footer {
+            position: absolute;
+            bottom: 20mm;
+            left: 20mm;
+            right: 20mm;
+            border-top: 2px solid var(--border);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 8.5pt;
+            color: #64748b;
+        }
+
+        /* Sumário */
+        .toc {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            padding: 7px 0;
+            border-bottom: 1px dotted var(--border);
+        }
+
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toc a:hover {
+            text-decoration: underline;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 35px;
+            margin: 25px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-item h4 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 13pt;
+        }
+
+        /* Impressão */
+        @media print {
+            body { 
+                background: none;
+                padding: 0;
+            }
+            .page { 
+                margin: 0; 
+                box-shadow: none; 
+                width: 100%;
+            }
+            .no-print { 
+                display: none; 
+            }
+        }
+
+        /* Botão flutuante */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+
+        .fab button {
+            display: block;
+            margin-bottom: 10px;
+            padding: 14px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 28px;
+            cursor: pointer;
+            font-family: 'Inter';
+            font-weight: 700;
+            font-size: 11pt;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+            transition: all 0.3s;
+        }
+
+        .fab button:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Status indicator */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 10pt;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .status-badge.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.planned {
+            background: #fef3c7;
+            color: #92400e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- PÁGINA 1: CAPA -->
+        <div class="page">
+            <div class="header">
+                <h1>📊 Relatório de Projeto</h1>
+                <p class="subtitle">Danielle Gás e Água — CRM + Automação de Atendimento</p>
+            </div>
+
+            <div class="meta-info">
+                <div class="meta-item">
+                    <strong>🏢 Projeto</strong>
+                    CRM Danielle Gás e Água — Sistema de Gestão e Atendimento
+                </div>
+                <div class="meta-item">
+                    <strong>📅 Data do Relatório</strong>
+                    Abril de 2026
+                </div>
+                <div class="meta-item">
+                    <strong>👤 Responsável</strong>
+                    Rafael Amaro Silvério — Tech Lead
+                </div>
+                <div class="meta-item">
+                    <strong>🎯 Status</strong>
+                    <span class="status-badge active">✅ EM DESENVOLVIMENTO</span>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric-card">
+                    <p class="number">3</p>
+                    <p class="label">Categorias de Produtos</p>
+                </div>
+                <div class="metric-card">
+                    <p class="number">20+</p>
+                    <p class="label">Produtos Cadastrados</p>
+                </div>
+                <div class="metric-card">
+                    <p class="number">4</p>
+                    <p class="label">Perfis de Acesso (DO/AT/SP/EN)</p>
+                </div>
+            </div>
+
+            <div class="card success">
+                <p class="card-title">🎯 Objetivo Primário do Projeto</p>
+                <p><strong>Reduzir o tempo de resposta de 2 horas para menos de 5 minutos</strong> através de automação omnichannel (WhatsApp, Instagram, Facebook) e um sistema CRM integrado com gestão de pedidos, estoque e entregas.</p>
+            </div>
+
+            <div class="toc">
+                <h3>📋 Sumário</h3>
+                <ul>
+                    <li><a href="#parte1">1. Sobre o Negócio Danielle Gás e Água</a></li>
+                    <li><a href="#parte1">2. Catálogo de Produtos</a></li>
+                    <li><a href="#parte2">3. Estrutura do Projeto (EAP/WBS)</a></li>
+                    <li><a href="#parte3">4. Arquitetura Técnica</a></li>
+                    <li><a href="#parte4">5. Modelo de Dados (Banco de Dados)</a></li>
+                    <li><a href="#parte5">6. Fluxo de Atendimento</a></li>
+                    <li><a href="#parte6">7. Cronograma de Desenvolvimento</a></li>
+                    <li><a href="#parte7">8. Status Atual do Projeto</a></li>
+                </ul>
+            </div>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 1 de 6</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 2: SOBRE O NEGÓCIO -->
+        <div class="page">
+            <section id="parte1">
+                <h2>1. Sobre o Negócio Danielle Gás e Água</h2>
+
+                <p>A <strong>Danielle Gás e Água</strong> é uma distribuidora especializada em gás liquefeito de petróleo (GLP) e águas minerais, atendendo residências, comércios e indústrias na região de Perobal-PR e arredores.</p>
+
+                <h3>1.1 Perfil do Negócio</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>Descrição</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Segmento</strong></td>
+                            <td>Distribuição de Gás (Liquigás) + Águas Minerais + Bebidas + Acessórios</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Canal Principal</strong></td>
+                            <td>WhatsApp (pedidos e atendimento)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Canais Futuros</strong></td>
+                            <td>Instagram, Facebook, Site com catálogo online</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Base de Clientes</strong></td>
+                            <td>1.450+ clientes cadastrados</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Problema Atual</strong></td>
+                            <td>Tempo de resposta longo (~2 horas) devido atendimento manual</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Meta</strong></td>
+                            <td>Responder em menos de 5 minutos com automação</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>1.2 Formas de Pagamento Aceitas</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0;">
+                    <span class="badge green">PIX (QR Code)</span>
+                    <span class="badge green">Dinheiro</span>
+                    <span class="badge green">Cartão Débito (Maquininha)</span>
+                    <span class="badge green">Cartão Crédito (Maquininha)</span>
+                </div>
+
+                <div class="card info">
+                    <p class="card-title">💡 Observação Importante</p>
+                    <p>99% dos clientes preferem pagar na maquininha de cartão direto na entrega. A integração técnica com a maquininha será deixada para Fase 3 — por enquanto, o sistema apenas registra a forma de pagamento.</p>
+                </div>
+
+                <h2>2. Catálogo de Produtos</h2>
+
+                <h3>2.1 Gás Liquigás (GLP)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Peso</th>
+                            <th>Aplicação</th>
+                            <th>Comercialização</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Botijão P13</strong></td>
+                            <td>13 kg</td>
+                            <td>Cozinhas residenciais, comércio pequeno</td>
+                            <td>Recarga ou casco novo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Botijão P5</strong></td>
+                            <td>5 kg</td>
+                            <td>Baixo consumo, fogareiros, trailers</td>
+                            <td>Recarga ou casco novo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Botijão P45</strong></td>
+                            <td>45 kg</td>
+                            <td>Restaurantes, indústrias, condomínios</td>
+                            <td>Recarga ou casco novo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kit Instalação Gás</strong></td>
+                            <td>NBR 8613</td>
+                            <td>Segurança na conexão botijão-fogão</td>
+                            <td>Venda (completo)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><em>✅ Todos os botijões são revenda autorizada Liquigás — lacre inviolável e certificação ANP/Inmetro.</em></p>
+
+                <h3>2.2 Águas Minerais e Bebidas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Volume</th>
+                            <th>Marcas</th>
+                            <th>Comercialização</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Galão Retornável</strong></td>
+                            <td>20 L (Sem gás)</td>
+                            <td>Safira, Cristal, Fontana Oro</td>
+                            <td>Conteúdo ou casco</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Garrafão</strong></td>
+                            <td>5 L (Sem gás)</td>
+                            <td>Safira, Cristal</td>
+                            <td>Venda avulsa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Garrafa PET</strong></td>
+                            <td>2L, 1L, 500ml (Com/Sem gás)</td>
+                            <td>Safira, Cristal</td>
+                            <td>Venda avulsa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Copo Selado</strong></td>
+                            <td>200ml / 300ml</td>
+                            <td>Safira</td>
+                            <td>Caixa fechada (eventos)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Água de Coco</strong></td>
+                            <td>500ml / 1L</td>
+                            <td>Diversas</td>
+                            <td>Venda avulsa ou caixa</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>2.3 Acessórios e Equipamentos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Especificação</th>
+                            <th>Marca Recomendada</th>
+                            <th>Aplicação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Regulador de Pressão</strong></td>
+                            <td>Baixa pressão (2,8 kPa) — padrão NBR</td>
+                            <td>Aliança, Alado, Blukit, Lorenzetti</td>
+                            <td>Controle de saída do gás</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mangueira para Gás</strong></td>
+                            <td>PVC com tarja amarela ou malha metálica — Inmetro</td>
+                            <td>Plastubos, Ibirá, Blukit</td>
+                            <td>Conexão regulador-fogão</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Abraçadeiras Metálicas</strong></td>
+                            <td>Aço inox ou galvanizada com parafuso</td>
+                            <td>Vonder, Tramontina</td>
+                            <td>Fixação da mangueira</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Agulhinha de Limpeza</strong></td>
+                            <td>Aço inox</td>
+                            <td>Genérica (profissional)</td>
+                            <td>Limpeza bicos injetores</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bebedouro Elétrico</strong></td>
+                            <td>Para galão 20L — c/válvula</td>
+                            <td>Diversas</td>
+                            <td>Venda, aluguel ou comodato</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Suporte para Galão</strong></td>
+                            <td>Universal — plástico ou madeira</td>
+                            <td>Diversas</td>
+                            <td>Elevação e estabilidade</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 2 de 6</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 3: EAP/WBS -->
+        <div class="page">
+            <section id="parte2">
+                <h2>3. Estrutura Analítica do Projeto (EAP/WBS)</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>1.0 Gerenciamento do Projeto</h4>
+                        <ul>
+                            <li>1.1 Planejamento & Documentação</li>
+                            <li>1.2 Comunicação com Stakeholders</li>
+                            <li>1.3 Controle de Qualidade</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>2.0 Infraestrutura & DevOps (VPS Ubuntu)</h4>
+                        <ul>
+                            <li>2.1 Configuração do VPS (4 vCore, 6GB RAM, 100GB SSD)</li>
+                            <li>2.2 Ambiente Docker (containers isolados)</li>
+                            <li>2.3 Bancos de Dados (PostgreSQL, Redis)</li>
+                            <li>2.4 Segurança & SSL</li>
+                            <li>2.5 Proxy Reverso (Nginx)</li>
+                            <li>2.6 Backup & Monitoramento</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>3.0 Desenvolvimento Backend (Node.js + PostgreSQL)</h4>
+                        <ul>
+                            <li>3.1 Arquitetura da API</li>
+                            <li>3.2 Autenticação & Autorização (JWT, perfis DO/AT/SP/EN)</li>
+                            <li>3.3 Módulo CRM Clientes</li>
+                            <li>3.4 Módulo Pedidos (Kanban de status)</li>
+                            <li>3.5 Módulo Estoque</li>
+                            <li>3.6 Módulo Entregas</li>
+                            <li>3.7 Módulo Pagamentos (PIX, dinheiro, maquininha)</li>
+                            <li>3.8 Serviço de Notificações (WhatsApp via Evolution API)</li>
+                            <li>3.9 Automações (N8N)</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>4.0 Desenvolvimento Frontend (React)</h4>
+                        <ul>
+                            <li>4.1 Painel Admin Web (Dashboard com KPIs)</li>
+                            <li>4.2 Interface Atendente (fila WhatsApp unificada)</li>
+                            <li>4.3 Interface Separador (lista de separação)</li>
+                            <li>4.4 App Entregador (Mobile Web)</li>
+                            <li>4.5 Site Institucional + Catálogo Online</li>
+                        </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h4>5.0 Integrações Externas</h4>
+                        <ul>
+                            <li>5.1 WhatsApp Business API (Evolution API)</li>
+                            <li>5.2 Gateway PIX (QR Code + copie e cole)</li>
+                            <li>5.3 Instagram DM (Webhook → N8N)</li>
+                            <li>5.4 Facebook Messenger (Webhook → N8N)</li>
+                            <li>5.5 Futuro: Integração com maquininha de cartão</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 3 de 6</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 4: ARQUITETURA TÉCNICA -->
+        <div class="page">
+            <section id="parte3">
+                <h2>4. Arquitetura Técnica</h2>
+
+                <h3>4.1 Stack Tecnológica</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Camada</th>
+                            <th>Tecnologia</th>
+                            <th>Justificativa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Frontend</strong></td>
+                            <td>React + Vite + TailwindCSS</td>
+                            <td>Leve, moderno, fácil de iterar com IA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend</strong></td>
+                            <td>Node.js + Express/Fastify</td>
+                            <td>API RESTful, alta performance</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Banco Principal</strong></td>
+                            <td>PostgreSQL 15</td>
+                            <td>Relacional, robusto, compatível com VPS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cache/Filas</strong></td>
+                            <td>Redis 7</td>
+                            <td>Fila de mensagens, cache de sessões</td>
+                        </tr>
+                        <tr>
+                            <td><strong>WhatsApp API</strong></td>
+                            <td>Evolution API (self-hosted)</td>
+                            <td>Open-source, sem custo mensal</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Automações</strong></td>
+                            <td>N8N Workflow Engine</td>
+                            <td>Fluxos visuais, integrações fáceis</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Deploy</strong></td>
+                            <td>Docker + Docker Compose</td>
+                            <td>Orquestração simples no VPS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Proxy Reverso</strong></td>
+                            <td>Nginx</td>
+                            <td>Cache, SSL, roteamento</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>4.2 Infraestrutura VPS</h3>
+                <div class="card info">
+                    <p class="card-title">🖥️ Especificações do Servidor</p>
+                    <table>
+                        <tr><td><strong>vCPU</strong></td><td>4 Cores</td></tr>
+                        <tr><td><strong>RAM</strong></td><td>6 GB</td></tr>
+                        <tr><td><strong>Armazenamento</strong></td><td>100 GB SSD</td></tr>
+                        <tr><td><strong>Sistema Operacional</strong></td><td>Ubuntu Server</td></tr>
+                        <tr><td><strong>Painel</strong></td><td>ICP Panel</td></tr>
+                    </table>
+                </div>
+
+                <h3>4.3 Diagrama de Arquitetura</h3>
+                <div class="tree">┌─────────────────────────────────────────────────────┐
+│                 CLIENTES (WhatsApp/IG/FB)           │
+└──────────────┬──────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────┐
+│              Evolution API (WhatsApp)               │
+│         Instagram/Facebook Webhooks → N8N           │
+└──────────────┬──────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────┐
+│            Fila Unificada (Redis)                   │
+│  Alerta: "Cliente aguardando há 3 min" 🔴          │
+└──────────────┬──────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────┐
+│           Backend Node.js (API REST)                │
+│  ├─ Módulo CRM (Clientes)                          │
+│  ├─ Módulo Pedidos (Kanban)                        │
+│  ├─ Módulo Estoque                                 │
+│  ├─ Módulo Entregas                                │
+│  └─ Módulo Pagamentos (PIX)                        │
+└──────────────┬──────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────┐
+│         PostgreSQL (Banco de Dados)                 │
+│  ├─ clients | products | orders | messages          │
+│  └─ deliveries | payments | users                   │
+└─────────────────────────────────────────────────────┘
+               │
+               ▼
+┌─────────────────────────────────────────────────────┐
+│          Frontend React (Painel Admin)              │
+│  ├─ Dashboard DO (Dono)                            │
+│  ├─ Fila AT (Atendente)                            │
+│  ├─ Separação SP (Separador)                       │
+│  └─ App EN (Entregador - Mobile)                   │
+└─────────────────────────────────────────────────────┘</div>
+            </section>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 4 de 6</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 5: MODELO DE DADOS -->
+        <div class="page">
+            <section id="parte4">
+                <h2>5. Modelo de Dados (Banco de Dados PostgreSQL)</h2>
+
+                <div class="tree">USERS (Usuários do Sistema)
+└── id, nome, perfil (DO|AT|SP|EN), telefone, email, 
+    ativo (bool), created_at, updated_at
+
+CLIENTS (Clientes)
+└── id, nome VARCHAR(255), telefone VARCHAR(20) UNIQUE,
+    endereco TEXT, zona VARCHAR(50), observacao TEXT,
+    created_at, updated_at
+
+PRODUCTS (Produtos)
+└── id, nome VARCHAR(255), categoria (gas|agua|acessorio),
+    modelo VARCHAR(100), aplicacao TEXT,
+    comercializacao VARCHAR(100), preco_referencia VARCHAR(50),
+    estoque_minimo INTEGER DEFAULT 10, estoque_atual INTEGER DEFAULT 0,
+    created_at, updated_at
+
+ORDERS (Pedidos)
+└── id, client_id (FK → clients.id),
+    status (novo|separacao|entrega|concluido|cancelado),
+    forma_pagamento (pix|dinheiro|maquininha),
+    pix_qr_code TEXT, pix_copia_cola TEXT,
+    valor_total DECIMAL(10,2), endereco_entrega TEXT,
+    zona_entrega VARCHAR(50), entregador_id (FK → users.id),
+    created_at, updated_at
+
+ORDER_ITEMS (Itens do Pedido)
+└── id, order_id (FK → orders.id), 
+    product_id (FK → products.id),
+    quantidade INTEGER, valor_unitario DECIMAL(10,2)
+
+MESSAGES (Mensagens Omnichannel)
+└── id, client_id (FK → clients.id),
+    canal (whatsapp|instagram|facebook),
+    direcao (in|out), conteudo TEXT,
+    status (pending|sent|delivered|read),
+    atendente_id (FK → users.id),
+    primeira_resposta_em TIMESTAMP,
+    created_at
+
+DELIVERIES (Entregas)
+└── id, order_id (FK → orders.id),
+    entregador_id (FK → users.id),
+    data_saida TIMESTAMP, data_entrega TIMESTAMP,
+    status (pendente|saiu|entregue),
+    confirmacao_foto URL (nullable),
+    observacao TEXT
+
+PAYMENTS (Pagamentos)
+└── id, order_id (FK → orders.id),
+    forma_pagamento (pix|dinheiro|debito|credito),
+    valor DECIMAL(10,2), status (pendente|pago|estornado),
+    data_pagamento TIMESTAMP, referencia_transacao VARCHAR(255)</div>
+
+                <div class="card success">
+                    <p class="card-title">🔑 Perfis de Acesso</p>
+                    <table>
+                        <tr><th>Sigla</th><th>Perfil</th><th>Permissões</th></tr>
+                        <tr><td><span class="badge red">DO</span></td><td>Dono</td><td>Acesso total: dashboard, KPIs, todos os módulos</td></tr>
+                        <tr><td><span class="badge blue">AT</span></td><td>Atendente</td><td>Fila WhatsApp, criar pedidos, consultar clientes</td></tr>
+                        <tr><td><span class="badge orange">SP</span></td><td>Separador</td><td>Lista de separação, baixa de estoque</td></tr>
+                        <tr><td><span class="badge green">EN</span></td><td>Entregador</td><td>Rota do dia, confirmar entrega, dados do cliente</td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <section id="parte5">
+                <h2>6. Fluxo de Atendimento (Do Cliente à Entrega)</h2>
+
+                <div class="tree">1. Cliente manda mensagem (WhatsApp/Instagram/Facebook)
+   ↓
+2. Mensagem cai na Fila Unificada (Redis)
+   ↓
+3. Sistema alerta: "Cliente aguardando há 3 min" 🔴 (se >3 min)
+   ↓
+4. Atendente (AT) clica "Assumir" → trava conversa para duplicidade
+   ↓
+5. AT usa template de resposta rápida: "Olá! Catálogo Danielle Gás e Água..."
+   ↓
+6. Cliente responde com pedido (ex: "1 P13 + 1 Galão 20L")
+   ↓
+7. AT cria pedido no CRM (busca cliente por telefone, seleciona produtos)
+   ↓
+8. Sistema gera PIX QR Code + Copia e Cola (se cliente escolheu PIX)
+   ↓
+9. Pedido confirmado → Notificação automática para cliente
+   ↓
+10. Pedido vai para Separador (SP) → Lista de separação
+    ↓
+11. SP separa itens → Baixa no estoque → Marca "Pronto para Entrega"
+    ↓
+12. Entregador (EN) recebe rota do dia no App Mobile
+    ↓
+13. EN sai para entrega → Entrega no cliente → Confirma no App
+    ↓
+14. EN registra pagamento: Maquininha/PIX/Dinheiro
+    ↓
+15. Pedido concluído → Histórico salvo → Cliente pode avaliar</div>
+
+                <div class="card warning">
+                    <p class="card-title">⚠️ Regras Críticas de Negócio</p>
+                    <ul>
+                        <li><strong>Lock de conversa:</strong> Quando atendente assume, outro não pode responder o mesmo cliente</li>
+                        <li><strong>Alerta de tempo:</strong> Notificação push se mensagem não respondida em 3 minutos</li>
+                        <li><strong>Baixa automática de estoque:</strong> Ao confirmar pedido, sistema reduz estoque dos produtos</li>
+                        <li><strong>Notificação de status:</strong> Cliente recebe mensagem automática em cada mudança de status do pedido</li>
+                        <li><strong>Mínimo de estoque:</strong> Sistema alerta quando produto atinge quantidade mínima configurada</li>
+                    </ul>
+                </div>
+            </section>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 5 de 6</span>
+            </div>
+        </div>
+
+        <!-- PÁGINA 6: CRONOGRAMA E STATUS -->
+        <div class="page">
+            <section id="parte6">
+                <h2>7. Cronograma de Desenvolvimento</h2>
+
+                <h3>Fase 1: Atendimento Rápido (Semanas 1-3) ⚡</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Semana</th>
+                            <th>Tarefa</th>
+                            <th>Responsável</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Setup VPS + Docker + PostgreSQL + Redis</td>
+                            <td>Tech Lead</td>
+                            <td><span class="badge green">✅ FEITO</span></td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Configurar Evolution API (WhatsApp)</td>
+                            <td>Tech Lead</td>
+                            <td><span class="badge green">✅ FEITO</span></td>
+                        </tr>
+                        <tr>
+                            <td>1-2</td>
+                            <td>Protótipo Frontend no Lovable.dev</td>
+                            <td>Tech Lead + IA</td>
+                            <td><span class="badge orange">🔄 EM ANDAMENTO</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Schema do Banco de Dados (tabelas essenciais)</td>
+                            <td>Tech Lead</td>
+                            <td><span class="badge green">✅ FEITO</span></td>
+                        </tr>
+                        <tr>
+                            <td>2-3</td>
+                            <td>Backend: API de Pedidos + Clientes</td>
+                            <td>Tech Lead</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Fila de mensagens + Alertas de tempo</td>
+                            <td>Tech Lead</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Fase 2: Operação + Site (Semanas 4-6) 📦</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Semana</th>
+                            <th>Tarefa</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4</td>
+                            <td>Módulo de Separação (lista diária para SP)</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                        <tr>
+                            <td>4-5</td>
+                            <td>App do Entregador (rotas + confirmação)</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Site institucional com catálogo + botão WhatsApp</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                        <tr>
+                            <td>5-6</td>
+                            <td>PIX: geração automática de QR Code</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Registro manual de pagamentos (dinheiro/maquininha)</td>
+                            <td><span class="badge blue">📋 PLANEJADO</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Fase 3: Aprimoramentos (Semanas 7-8+) 🚀</h3>
+                <ul>
+                    <li>Integração Instagram/Facebook na fila unificada</li>
+                    <li>Relatórios avançados para Dono (DO)</li>
+                    <li>Link de pagamento opcional</li>
+                    <li>Área do cliente no site</li>
+                    <li><em>(Futuro)</em> Integração com maquininha de cartão</li>
+                </ul>
+            </section>
+
+            <section id="parte7">
+                <h2>8. Status Atual do Projeto</h2>
+
+                <div class="card success">
+                    <p class="card-title">✅ Concluído</p>
+                    <ul>
+                        <li>✅ Definição do escopo completo</li>
+                        <li>✅ Estrutura Analítica do Projeto (EAP/WBS)</li>
+                        <li>✅ Catálogo de produtos importado (3 categorias, 20+ itens)</li>
+                        <li>✅ Schema do banco de dados criado (6 tabelas essenciais)</li>
+                        <li>✅ Arquitetura Docker definida (docker-compose.yml)</li>
+                        <li>✅ Definição da stack tecnológica</li>
+                        <li>✅ Fluxo de atendimento mapeado</li>
+                        <li>✅ Perfis de acesso configurados (DO/AT/SP/EN)</li>
+                    </ul>
+                </div>
+
+                <div class="card warning">
+                    <p class="card-title">🔄 Em Progresso</p>
+                    <ul>
+                        <li>🔄 Prototipagem do frontend no Lovable.dev</li>
+                        <li>🔄 Configuração inicial do VPS</li>
+                        <li>🔄 Definição das primeiras telas prioritárias</li>
+                    </ul>
+                </div>
+
+                <div class="card danger">
+                    <p class="card-title">🚨 Próximos Passos Imediatos</p>
+                    <ol>
+                        <li><strong>Escolher 3 telas prioritárias</strong> para prototipagem (sugestão: Fila Atendimento, Kanban Pedidos, App Entregador)</li>
+                        <li><strong>Refinar prompt para Lovable.dev</strong> — gerar frontend React perfeito de primeira</li>
+                        <li><strong>Garantir Docker ativo no VPS</strong> — testar <code>docker --version</code></li>
+                        <li><strong>Criar repositório no GitHub</strong> — versionar todo o código</li>
+                    </ol>
+                </div>
+
+                <div class="card info">
+                    <p class="card-title">🎯 Métricas de Sucesso do Projeto</p>
+                    <table>
+                        <tr><th>Métrica</th><th>Atual</th><th>Meta</th></tr>
+                        <tr><td>Tempo médio de resposta</td><td>~2 horas</td><td><strong>&lt; 5 minutos</strong></td></tr>
+                        <tr><td>% de pedidos com notificação automática</td><td>0%</td><td><strong>100%</strong></td></tr>
+                        <tr><td>Redução de reclamações por demora</td><td>—</td><td><strong>Meta de 80%</strong></td></tr>
+                    </table>
+                </div>
+            </section>
+
+            <div class="page-footer">
+                <span>Relatório de Projeto — Danielle Gás e Água</span>
+                <span>Página 6 de 6</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Flutuante para Impressão -->
+    <div class="fab no-print">
+        <button onclick="window.print()">🖨️ Imprimir Relatório</button>
+    </div>
+
+</body>
+</html>
